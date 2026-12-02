@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>베스트맘 | 전자계약서 서명</title><meta name="color-scheme" content="light"><meta name="description" content="베스트맘 산모·신생아 건강관리 서비스 이용계약서를 안전하게 확인하고 서명하세요."><meta property="og:type" content="website"><meta property="og:site_name" content="베스트맘"><meta property="og:title" content="베스트맘 이용계약서"><meta property="og:description" content="산모·신생아 건강관리 서비스 계약내용 확인 및 전자서명"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<style id="signerStyles">
+*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172b45;font:14px/1.55 system-ui,'Malgun Gothic',sans-serif}
+header{background:#fff;border-bottom:1px solid #dfe5ec;padding:13px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+header strong{font-size:17px;color:#183d64}main{max-width:990px;margin:16px auto;padding:0 12px 50px}
+.panel{background:#fff;border:1px solid #e1e6ed;border-radius:12px;padding:15px;margin:12px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,.btn{border:1px solid #bfd0e1;border-radius:8px;background:white;padding:10px 14px;font:inherit;cursor:pointer;color:#173858;font-weight:700}
+button.primary{background:#194b78;color:#fff;border-color:#194b78}button:disabled{opacity:.4;cursor:default}
+#sheetWrap{position:relative;margin:12px auto;overflow:hidden;background:#fff;box-shadow:0 6px 30px #183e5b15}
+#sheet{position:absolute;top:0;left:0;transform-origin:top left;background:white}
+#sheet .paper{display:none!important;margin:0!important;box-shadow:none!important}
+#sheet .paper.current{display:block!important}
+#pageControls{justify-content:center}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+input[type=text]{width:100%;padding:11px;border-radius:8px;border:1px solid #bac8d6;font:inherit}
+.consent{padding:8px;border-bottom:1px solid #eff1f5}
+.consent .row label{display:inline-flex;align-items:center;gap:4px;margin:3px 12px 3px 0}
+#signPad{width:100%;height:auto;aspect-ratio:5/2;touch-action:none;display:block;background:white;outline:1px dashed #aab7c6;outline-offset:-1px;border:0;border-radius:8px;cursor:crosshair;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+#formArea{max-width:800px;margin:16px auto}
+#formArea h3,#doneArea h3{margin:0 0 12px;font-size:18px;color:#183d64}
+#formArea #complete{width:100%;min-height:48px;margin-top:14px}
+#formArea #clear{margin-top:10px}
+#message:empty{display:none}
+#docName{font-size:16px}
+#status{font-size:13px;color:#475569}
+#doneArea .btn{display:inline-block;text-decoration:none;background:#194b78;color:white;border-color:#194b78}
+#formArea label[for="signerName"]{margin-top:16px}
+#formArea .consent{padding:12px 0}
+#formArea .consent .row label{min-height:36px}
+#formArea input[type=checkbox],#formArea input[type=radio]{width:auto;accent-color:#194b78}
+#sheet .paper .consent-signature-row{white-space:normal}
+#sheet .paper .consent-name{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#sheet .paper .consent-sign-box{flex-shrink:0}
+@media(max-width:700px){#sheet .paper .consent-signature-row{flex-wrap:wrap!important;gap:8px!important}#sheet .paper .consent-name{min-width:0!important;max-width:100%!important}#sheet .paper .signrow{flex-wrap:wrap!important}#signJumpBanner{gap:8px}#signJumpBanner .jump-info{max-width:none}}
+#message{padding:12px;background:#f1f5fa;border-radius:8px;color:#285078;white-space:pre-wrap}
+.small{font-size:12px;color:#637387}footer{text-align:center;padding:12px;font-size:12px;color:#647487}
+#renderZone{position:absolute;left:0;top:0;z-index:-1;width:800px;background:white;pointer-events:none}
+#renderZone .paper{display:block!important;margin:0!important;box-shadow:none!important;transform:none!important;transform-origin:top left!important;letter-spacing:normal!important;word-spacing:normal!important}
+#renderZone .paper *{letter-spacing:0!important;word-spacing:0!important;text-shadow:none!important;font-kerning:normal!important}
+#renderZone .paper p,#renderZone .paper td,#renderZone .paper th,#renderZone .paper .text-block{overflow-wrap:anywhere!important;word-break:keep-all!important}
+#renderZone .paper .nowrap{white-space:normal!important}
+#renderZone .paper .value{overflow-wrap:anywhere!important;word-break:keep-all!important}
+#renderZone .paper{font-variant-ligatures:none!important}
+#renderZone .paper .signline,#renderZone .paper .consent-sign-box .signline{box-sizing:border-box!important;width:34mm!important;height:10mm!important;min-height:10mm!important;flex:0 0 auto!important;overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#renderZone .paper .signline img{object-fit:contain!important;display:block!important;flex:none!important}
+#renderZone .paper .consent-signature-row{white-space:normal!important}
+#renderZone .paper .consent-name{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
+#sheet .paper.current{transform:none!important;transform-origin:top left!important}
+[hidden]{display:none!important}
+#topPageNav{justify-content:center;margin:10px 0 6px;background:#fff;border:1px solid #e1e6ed;border-radius:10px;padding:8px;gap:12px}
+#signJumpBanner{position:fixed;bottom:0;left:0;right:0;z-index:100;background:#fff;border-top:1px solid #d4e0ec;box-shadow:0 -3px 17px #102c471c;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:center;gap:14px}
+#signJumpBanner .jump-info{font-size:12px;line-height:1.45;color:#56677d}
+#signJumpBanner .jump-info strong{display:block;color:#173858;font-size:14px}
+#goToSignature{background:#194b78;color:#fff;border-color:#194b78;white-space:nowrap;min-height:44px;padding:10px 16px}
+body.has-sign-cta main{padding-bottom:135px}
+#formArea{scroll-margin-top:16px}
+#pageControls button:disabled,#topPageNav button:disabled{opacity:.32}
+@media(max-width:700px){
+  main{margin:8px auto;padding:0 9px 110px}
+  #sheetWrap{width:100%!important;height:auto!important;overflow:visible!important;margin:8px auto;box-shadow:0 2px 16px #183e5b17}
+  #sheet{position:relative!important;top:auto!important;left:auto!important;width:100%!important;height:auto!important;transform:none!important}
+  #sheet .paper.current{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;padding:18px 14px!important;transform:none!important;overflow:visible!important;box-sizing:border-box!important}
+  #sheet .paper .page-content{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;display:block!important}
+  #sheet .paper h1{font-size:19px!important;line-height:1.45!important;letter-spacing:normal!important;word-break:keep-all!important;margin:0 0 15px!important}
+  #sheet .paper h2{font-size:16px!important;line-height:1.55!important;margin:13px 0 7px!important}
+  #sheet .paper h3{font-size:15px!important;line-height:1.5!important;margin:12px 0 6px!important}
+  #sheet .paper p,#sheet .paper .tight p,#sheet .paper .dense p,#sheet .paper .contract-operations p,#sheet .paper .notice,#sheet .paper .smalltext{font-size:14px!important;line-height:1.7!important;letter-spacing:normal!important;word-spacing:normal!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;margin-bottom:9px!important}
+  #sheet .paper table{width:100%!important;table-layout:fixed!important;font-size:13px!important;line-height:1.55!important;margin:10px 0 14px!important}
+  #sheet .paper table th,#sheet .paper table td{font-size:13px!important;line-height:1.5!important;padding:8px 6px!important;word-break:break-word!important;overflow-wrap:anywhere!important}
+  #sheet .paper .privacy-columns{columns:1!important;column-count:1!important}
+  #sheet .paper .privacy-columns p{font-size:14px!important;line-height:1.65!important;margin-bottom:8px!important}
+  #sheet .paper .footer{position:static!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;margin-top:24px!important;padding-top:8px!important;font-size:12px!important}
+  #sheet .paper .signrow,#sheet .paper .consent-sign,#sheet .paper .orgfoot{transform:none!important;margin:16px 0 0!important;min-height:0!important}
+  #sheet .paper .checkrow{display:flex!important;flex-wrap:wrap!important;gap:7px!important;padding:9px 0!important;font-size:13px!important}
+  #sheet .paper .checks .options{flex:0 0 auto!important}
+  #sheet .paper .text-block{font-size:14px!important;line-height:1.65!important}
+  #topPageNav{display:flex!important}
+  #signJumpBanner .jump-info{max-width:160px}
+}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.panel{padding:11px}button{padding:9px 11px}}
+#topPageNav[hidden],#sheetWrap[hidden],#pageControls[hidden],#signJumpBanner[hidden],#formArea[hidden],#doneArea[hidden]{display:none!important}
+body.contract-signed main>.panel:first-child,body.contract-signed footer{display:none!important}
+body.contract-signed #doneArea{max-width:600px;margin:24px auto;text-align:center;padding:18px}
+body.contract-signed #doneArea .btn{display:block;background:#194b78;color:#fff;text-decoration:none;border-color:#194b78;padding:14px}
+#sheet .bm-consent-choice{outline:2px solid #ead58a;outline-offset:3px;border-radius:4px;background:#fffbee;cursor:pointer}
+#sheet .bm-consent-choice label{cursor:pointer;touch-action:manipulation}
+#sheet .bm-consent-choice input{accent-color:#194b78;cursor:pointer;pointer-events:auto}
+#sheet .bm-consent-choice.bm-consent-answered{outline-color:#e8dca9;background:transparent}
+@media(max-width:700px){#sheet .bm-consent-choice label{display:inline-flex!important;align-items:center;min-height:40px;padding:0 10px;margin:0!important;gap:5px}#sheet .bm-consent-choice input{width:18px!important;height:18px!important}}
+
+/* Mobile reading layout only; never applies to #renderZone or stored snapshots. */
+@media screen and (max-width:700px){
+ #sheet .paper.current{padding:18px 12px!important;font-size:15px!important;line-height:1.7!important;-webkit-text-size-adjust:100%}
+ #sheet .paper.current .page-content{padding:0!important}
+ #sheet .paper.current p,#sheet .paper.current .tight p,#sheet .paper.current .dense p,#sheet .paper.current .privacy-columns p,#sheet .paper.current .contract-operations p,#sheet .paper.current .notice,#sheet .paper.current .smalltext,#sheet .paper.current .text-block{font-size:15px!important;line-height:1.75!important;white-space:pre-line!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-align:left;max-width:100%;margin-bottom:10px!important}
+ #sheet .paper.current .miniheading,#sheet .paper.current .receipt-center{text-align:center!important}
+ #sheet .paper.current h1,#sheet .paper.current h2,#sheet .paper.current h3{word-break:keep-all!important;overflow-wrap:break-word!important}
+ #sheet .paper.current .value{white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important}
+ #sheet .paper.current table.bm-mobile-pairs,#sheet .paper.current table.bm-mobile-records{display:block!important;width:100%!important;min-width:0!important;border:1px solid #e1e5ea!important;border-radius:8px;border-spacing:0!important;overflow:hidden;margin:10px 0 18px!important}
+ #sheet .paper.current .bm-mobile-pairs colgroup,#sheet .paper.current .bm-mobile-records colgroup,#sheet .paper.current .bm-mobile-records thead{display:none!important}
+ #sheet .paper.current .bm-mobile-pairs tbody,#sheet .paper.current .bm-mobile-records tbody{display:block!important;width:100%!important}
+ #sheet .paper.current .bm-mobile-pairs tr,#sheet .paper.current .bm-mobile-records tr{display:grid!important;grid-template-columns:minmax(0,34%) minmax(0,1fr);width:100%!important;align-items:stretch}
+ #sheet .paper.current .bm-mobile-pairs tr.bm-mobile-group{grid-template-columns:minmax(0,1fr)}
+ #sheet .paper.current .bm-mobile-pairs th,#sheet .paper.current .bm-mobile-pairs td,#sheet .paper.current .bm-mobile-records td{display:block!important;width:auto!important;min-width:0!important;max-width:none!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:break-word!important;text-align:left!important;font-size:14px!important;line-height:1.55!important;padding:9px 8px!important;border:0!important;border-bottom:1px solid #e4e8ec!important}
+ #sheet .paper.current .bm-mobile-pairs th{background:#f3f5f7!important;font-weight:650!important}
+ #sheet .paper.current .bm-mobile-pairs tr.bm-mobile-group th{background:#e9eef3!important;padding:10px!important}
+ #sheet .paper.current .bm-mobile-records tr{display:block!important;padding:5px 8px!important;border-bottom:1px solid #dce2e8!important}
+ #sheet .paper.current .bm-mobile-records td{display:grid!important;grid-template-columns:minmax(0,39%) minmax(0,1fr);gap:8px;padding:8px 3px!important}
+ #sheet .paper.current .bm-mobile-records td:last-child{border-bottom:0!important}
+ #sheet .paper.current .bm-mobile-records td:before{content:attr(data-mobile-label);font-weight:650;color:#475569;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+ #sheet .paper.current .bm-mobile-scroll{max-width:100%;overflow-x:auto}
+ #sheet .paper.current .bm-mobile-scroll table{min-width:460px!important}
+ #sheet .paper.current .checkrow{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;padding:10px 0!important}
+ #sheet .paper.current .checkrow>label{font-size:14px!important;line-height:1.55!important;word-break:keep-all!important;margin:0!important}
+ #sheet .paper.current .checkrow .options{display:flex!important;flex-wrap:wrap!important;max-width:100%!important;gap:10px!important}
+ #sheet .paper.current .signrow,#sheet .paper.current .seal-row{flex-wrap:wrap!important;max-width:100%!important}
+}
+</style></head><body>
+<header><strong>BESTMOM | 베스트맘</strong><span id="status">전자계약 확인</span></header>
+<main><div class="panel"><strong id="docName">계약서를 불러오는 중입니다.</strong><div class="small">모든 페이지를 확인하신 후 아래에서 서명해 주세요.</div></div>
+<div class="row" id="topPageNav" hidden><button type="button" id="topPrev">〈 이전 쪽</button><b id="topCounter"></b><button type="button" id="topNext">다음 쪽 〉</button></div>
+<div id="sheetWrap"><div id="sheet"></div></div>
+<div class="row panel" id="pageControls"><button id="prev">〈 이전</button><b id="counter"></b><button id="next">다음 〉</button></div>
+<section class="panel" id="formArea" hidden>
+<h3>계약 내용 확인 및 전자서명</h3>
+
+<label for="signerName">서명자 성명</label><input id="signerName" type="text" placeholder="계약서의 산모 성명" autocomplete="name" maxlength="80">
+<label for="signPad">전자서명</label><div class="small" style="margin-bottom:8px">아래 서명란에 손가락 또는 마우스로 서명해 주세요.</div><canvas id="signPad" width="1000" height="400" aria-label="전자서명 입력 영역"></canvas>
+<div class="row" style="justify-content:flex-end"><button type="button" id="clear">서명 지우기</button></div>
+<label style="font-weight:400"><input type="checkbox" id="agree"> 계약서 전체 내용을 확인했고, 위 서명을 본 문서의 모든 산모 서명란에 적용하는 데 동의합니다.</label>
+<button class="primary" id="complete" type="button">서명 완료 · 계약서 제출</button>
+<div id="message" style="margin-top:12px" aria-live="polite"></div></section>
+<section class="panel" id="doneArea" hidden><a id="pdfLink" class="btn" target="_blank" rel="noopener">계약서 확인 · 다운로드</a></section>
+</main>
+<div id="signJumpBanner" hidden role="region" aria-label="전자서명 바로가기"><div class="jump-info"><strong>서명란은 아래에 있어요</strong>계약서 내용을 확인한 뒤 서명해 주세요.</div><button type="button" id="goToSignature">서명하러 가기 ↓</button></div>
+<footer>베스트맘 산모·신생아 건강관리 서비스</footer>
+<div id="renderZone"></div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script>
+(function(){
+var params=new URLSearchParams(location.search),token=params.get('t')||params.get('token')||'',endPoint='https://chbxwvsetyvzhxdfmzdj.supabase.co/functions/v1/bestmom-econtract',rawPages=[],css='',idx=0,doc=null,marked=false,signature='';
+var $=id=>document.getElementById(id);
+var inlineConsents={},consentPageIndex={};
+var mark=m=>{$('message').textContent=m;};
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function api(action,body){var r=await fetch(endPoint+'?action='+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),v=await r.json().catch(()=>null);if(!r.ok||!v||v.error)throw new Error(v?.error||'서버 응답 오류 (HTTP '+r.status+')');return v}
+function ensureClean(el){el.querySelectorAll('script,iframe,object,embed').forEach(e=>e.remove());el.querySelectorAll('*').forEach(e=>{Array.from(e.attributes).forEach(a=>{if(/^on/i.test(a.name)||/javascript:/i.test(a.value))e.removeAttribute(a.name)})})}
+function mobileReadingTables(sheet){
+ for(var table of sheet.querySelectorAll('.paper table')){
+  var rows=Array.from(table.tBodies).flatMap(b=>Array.from(b.rows));
+  if(!rows.length)continue;
+  if(!table.tHead&&rows.every(row=>{var cells=Array.from(row.cells);return cells.length===1&&cells[0].tagName==='TH'||cells.length>0&&cells.length%2===0&&cells.every((c,i)=>c.tagName===(i%2===0?'TH':'TD')&&c.rowSpan===1)})){
+   table.classList.add('bm-mobile-pairs');for(var row of rows)if(row.cells.length===1)row.classList.add('bm-mobile-group');continue;
+  }
+  var headers=table.tHead&&table.tHead.rows.length===1?Array.from(table.tHead.rows[0].cells):[];
+  if(headers.length&&headers.every(c=>c.colSpan===1&&c.rowSpan===1)&&rows.every(row=>row.cells.length===headers.length&&Array.from(row.cells).every(c=>c.tagName==='TD'&&c.colSpan===1&&c.rowSpan===1))){
+   table.classList.add('bm-mobile-records');for(var row of rows)Array.from(row.cells).forEach((c,i)=>c.setAttribute('data-mobile-label',headers[i].textContent.trim()));continue;
+  }
+  var wrapper=document.createElement('div');wrapper.className='bm-mobile-scroll';table.before(wrapper);wrapper.appendChild(table);
+ }
+}
+function selectPage(n){
+ idx=Math.max(0,Math.min(rawPages.length-1,n));
+ var sheet=$('sheet');sheet.innerHTML=rawPages[idx];ensureClean(sheet);
+ sheet.querySelector('.paper')?.classList.add('current');
+ sheet.querySelectorAll('button,input').forEach(e=>e.disabled=true);
+ if(doc?.kind!=='private'&&doc?.status==='pending'){
+  sheet.querySelectorAll('input[type=radio][data-consent]').forEach(r=>{
+   var key=r.dataset.consent;if(!/^[0-3]$/.test(key)||!['yes','no'].includes(r.value))return;
+   r.disabled=false;r.checked=inlineConsents[key]===r.value;
+   var group=r.closest('.options')||r.closest('label');
+   if(group){group.classList.add('bm-consent-choice');group.classList.toggle('bm-consent-answered',!!inlineConsents[key]);}
+  });
+ }
+ var width=794,height=1123,mobile=window.matchMedia('(max-width:700px)').matches;
+ if(mobile)mobileReadingTables(sheet);
+ if(mobile){sheet.style.width='100%';sheet.style.transform='none';$('sheetWrap').style.width='100%';$('sheetWrap').style.height='auto'}
+ else{var scale=Math.min(1,($('sheetWrap').parentElement.clientWidth-6)/width);sheet.style.width=width+'px';sheet.style.transform='scale('+scale+')';$('sheetWrap').style.width=(width*scale)+'px';$('sheetWrap').style.height=(height*scale)+'px'}
+ $('counter').textContent=(idx+1)+' / '+rawPages.length;
+ $('topCounter').textContent=(idx+1)+' / '+rawPages.length;
+ $('prev').disabled=$('topPrev').disabled=idx===0;
+ $('next').disabled=$('topNext').disabled=idx===rawPages.length-1;
+ }
+$('sheet').addEventListener('change',e=>{
+ var r=e.target;if(!r.matches('input[type=radio][data-consent]')||r.disabled||!r.checked||doc?.kind==='private'||doc?.status!=='pending'||!/^[0-3]$/.test(r.dataset.consent)||!['yes','no'].includes(r.value))return;
+ inlineConsents[r.dataset.consent]=r.value;
+ var group=r.closest('.options')||r.closest('label');if(group)group.classList.add('bm-consent-answered');
+});
+function indexConsentPages(){
+ consentPageIndex={};rawPages.forEach((html,n)=>{var holder=document.createElement('div');holder.innerHTML=html;holder.querySelectorAll('input[type=radio][data-consent]').forEach(r=>{var key=r.dataset.consent;if(/^[0-3]$/.test(key))consentPageIndex[key]=n;});});
+}
+function requireInlineConsents(){
+ var result={};for(var i=0;i<4;i++){
+  if(!['yes','no'].includes(inlineConsents[i])){
+   var page=consentPageIndex[i];if(page===undefined)throw Error('계약서 내 개인정보 동의 항목을 찾지 못했습니다. 베스트맘에 문의해 주세요.');
+   selectPage(page);var input=$('sheet').querySelector('input[data-consent="'+i+'"]');var row=input?.closest('.checkrow')||input;
+   if(row)row.scrollIntoView({behavior:'smooth',block:'center'});if(input)input.focus({preventScroll:true});
+   throw Error('계약서 본문에서 개인정보 동의 또는 거부를 모두 선택해 주세요.');
+  }result[i]=inlineConsents[i];
+ }return result;
+}
+function signedDocLink(){return endPoint+'?action=pdf&token='+encodeURIComponent(token)}
+async function init(){
+ if(!token){
+  $('docName').textContent='베스트맘 전자계약서';
+  document.querySelector('.panel .small').textContent='문자로 받으신 개인 서명 링크를 눌러 계약서를 확인해 주세요.';
+  $('pageControls').hidden=true;$('topPageNav').hidden=true;$('sheetWrap').hidden=true;$('formArea').hidden=true;$('signJumpBanner').hidden=true;
+  return;
+ }
+ try{var r=await fetch(endPoint+'?action=preview&token='+encodeURIComponent(token),{cache:'no-store'}),obj=await r.json();if(!r.ok)throw Error(obj.error);
+ doc=obj;rawPages=obj.snapshot.pages;css=obj.snapshot.css;
+ var style=document.createElement('style');style.textContent=css+'\nbody.signer .paper{display:block!important}';document.head.insertBefore(style,$('signerStyles'));
+ $('docName').textContent=obj.motherName+' 산모님 · '+(obj.kind==='private'?'일반 서비스':'정부 바우처')+' 이용계약서';
+ $('signerName').value=obj.motherName;
+ $('status').textContent=obj.status==='signed'?'서명 완료':'서명 대기';
+ $('formArea').hidden=obj.status==='signed';$('doneArea').hidden=obj.status!=='signed';
+ $('signJumpBanner').hidden=obj.status!=='pending';document.body.classList.toggle('has-sign-cta',obj.status==='pending');
+ $('topPageNav').hidden=false;
+ if(obj.status==='signed'){$('pdfLink').href=signedDocLink();$('sheetWrap').hidden=true;$('pageControls').hidden=true;$('topPageNav').hidden=true;document.body.classList.add('contract-signed');}
+ if(obj.kind!=='private'&&obj.status!=='signed'){
+  indexConsentPages();document.querySelector('.panel .small').textContent='계약서 내용을 확인하고, 개인정보 동의서의 노란색 표시 항목에서 동의 또는 거부를 직접 선택해 주세요.';
+ }
+ if(obj.status!=='signed'){selectPage(0);window.addEventListener('resize',()=>selectPage(idx));}
+ }catch(e){$('docName').textContent='계약서를 열 수 없습니다.';$('formArea').hidden=true;$('pageControls').hidden=true;$('topPageNav').hidden=true;$('signJumpBanner').hidden=true;document.getElementById('sheetWrap').hidden=true;document.querySelector('.panel .small').textContent=String(e?.message||'링크 유효기간을 확인해 주세요.');}
+}
+$('prev').onclick=$('topPrev').onclick=()=>{selectPage(idx-1);$('topPageNav').scrollIntoView({behavior:'smooth',block:'start'})};$('next').onclick=$('topNext').onclick=()=>{selectPage(idx+1);$('topPageNav').scrollIntoView({behavior:'smooth',block:'start'})};
+$('goToSignature').onclick=()=>{$('formArea').scrollIntoView({behavior:'smooth',block:'start'});};
+var cv=$('signPad'),ctx=cv.getContext('2d',{willReadFrequently:true}),activePointer=null,startPoint=null,lastPoint=null;
+ctx.strokeStyle='#111';ctx.lineCap='round';ctx.lineJoin='round';
+// Disable iOS long-press callouts only over the signature pad.
+for(var eventName of ['contextmenu','selectstart','dragstart','touchstart','touchmove'])cv.addEventListener(eventName,e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+function pt(e){var r=cv.getBoundingClientRect();return [Math.max(0,Math.min(cv.width,(e.clientX-r.left)*cv.width/r.width)),Math.max(0,Math.min(cv.height,(e.clientY-r.top)*cv.height/r.height))]}
+cv.addEventListener('pointerdown',e=>{if(activePointer!==null||e.button!==0)return;e.preventDefault();activePointer=e.pointerId;cv.setPointerCapture(e.pointerId);startPoint=lastPoint=pt(e);ctx.lineWidth=2.2*cv.width/cv.getBoundingClientRect().width});
+cv.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer)return;e.preventDefault();var next=pt(e);if(Math.hypot(next[0]-lastPoint[0],next[1]-lastPoint[1])<0.8)return;ctx.beginPath();ctx.moveTo(...lastPoint);ctx.lineTo(...next);ctx.stroke();lastPoint=next;marked=true});
+function endStroke(e){if(e.pointerId===activePointer){activePointer=null;startPoint=lastPoint=null}}
+cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);cv.addEventListener('lostpointercapture',endStroke);
+$('clear').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height);marked=false;activePointer=null};
+function croppedSignature(){
+ var pixels=ctx.getImageData(0,0,cv.width,cv.height).data,left=cv.width,top=cv.height,right=-1,bottom=-1;
+ for(var y=0;y<cv.height;y++)for(var x=0;x<cv.width;x++)if(pixels[(y*cv.width+x)*4+3]>20){left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y)}
+ if(right<left||bottom<top||Math.max(right-left,bottom-top)<8)throw Error('서명란에 서명을 입력해 주세요.');
+ var pad=10;left=Math.max(0,left-pad);top=Math.max(0,top-pad);right=Math.min(cv.width-1,right+pad);bottom=Math.min(cv.height-1,bottom+pad);
+ var crop=document.createElement('canvas');crop.width=right-left+1;crop.height=bottom-top+1;crop.getContext('2d').drawImage(cv,left,top,crop.width,crop.height,0,0,crop.width,crop.height);
+ return {url:crop.toDataURL('image/png'),width:crop.width,height:crop.height};
+}
+function setPdfInputs(page,consents,img){
+ page.querySelectorAll('input[data-consent]').forEach(r=>{r.checked=consents[r.dataset.consent]===r.value});
+ page.querySelectorAll('.sigbutton').forEach(x=>x.remove());
+ page.querySelectorAll('.signline').forEach(x=>{x.innerHTML='';var image=document.createElement('img');image.src=img.url;image.alt='산모 전자서명';var ratio=Math.min((33*96/25.4)/img.width,(9.5*96/25.4)/img.height);image.style.setProperty('width',Math.max(1,img.width*ratio)+'px','important');image.style.setProperty('height',Math.max(1,img.height*ratio)+'px','important');image.style.setProperty('max-width','100%','important');image.style.setProperty('max-height','none','important');image.style.setProperty('flex-shrink','0','important');x.appendChild(image)});
+ page.querySelectorAll('button').forEach(x=>x.remove());
+ }
+
+// Measure the browser's actual text layout; html2canvas draws only non-text artwork.
+// Text is painted once, in its own measured line box, so independent font-width
+// estimates cannot place Korean glyphs on top of the next cell or paragraph.
+function pdfTextLayout(paper,pageNumber){
+ var owner=paper.ownerDocument,view=owner.defaultView,origin=paper.getBoundingClientRect(),runs=[];
+ var fail=()=>{throw Error(pageNumber+'쪽의 글자 배치가 겹치거나 인쇄 영역을 벗어났습니다. 베스트맘에 계약서 확인을 요청해 주세요.')};
+ var walker=owner.createTreeWalker(paper,4),range=owner.createRange(),node;
+ var segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
+ function segments(value){if(segmenter)return Array.from(segmenter.segment(value),v=>({text:v.segment,index:v.index}));var pos=0;return Array.from(value,t=>{var v={text:t,index:pos};pos+=t.length;return v})}
+ function relative(rect){return {x:rect.left-origin.left,y:rect.top-origin.top,right:rect.right-origin.left,bottom:rect.bottom-origin.top}}
+ while((node=walker.nextNode())){
+  if(!node.nodeValue.trim())continue;
+  var el=node.parentElement;if(!el||!el.getClientRects().length)continue;
+  var style=view.getComputedStyle(el);if(style.visibility==='hidden'||style.visibility==='collapse'||style.display==='none')continue;
+  if(style.color==='transparent'||style.color==='rgba(0, 0, 0, 0)')continue;
+  var boundary=el.closest('td,th,.text-block')||el.closest('.page-content,.footer')||paper;
+  var bounds=relative(boundary.getBoundingClientRect()),outer=relative((el.closest('.page-content,.footer')||paper).getBoundingClientRect());
+  var font=(style.fontStyle==='normal'?'':style.fontStyle+' ')+style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  var current=null;
+  for(var part of segments(node.nodeValue)){
+   if(/[\r\n]/.test(part.text)){current=null;continue}
+   range.setStart(node,part.index);range.setEnd(node,part.index+part.text.length);
+   var rect=Array.from(range.getClientRects()).find(b=>b.width>0.05&&b.height>0.05);
+   if(!rect){if(!/^[\s\u200B-\u200F\u2060\uFEFF\u00AD]+$/.test(part.text))fail();continue}
+   var box=relative(rect),visible=!/^\s+$/.test(part.text);
+   if(visible&&(box.x<bounds.x-1.5||box.right>bounds.right+1.5||box.x<outer.x-1.5||box.right>outer.right+1.5||box.x<-0.5||box.right>origin.width+0.5||box.y< -0.5||box.bottom>origin.height+0.5))fail();
+   var unit={text:visible?part.text:' ',...box};
+   if(current&&Math.abs(current.y-box.y)<0.6&&Math.abs(current.bottom-box.bottom)<0.6&&box.x>=current.right-1.5&&box.x<=current.right+2){
+    current.text+=unit.text;current.right=Math.max(current.right,box.right);current.units.push(unit);
+   }else{
+    current={text:unit.text,...box,font,color:style.color,units:[unit],visible:false};runs.push(current)
+   }
+   if(visible)current.visible=true;
+  }
+ }
+ runs=runs.filter(run=>run.visible);
+ // Reject intersecting line boxes and text crossing signature or stamp artwork.
+ var ordered=runs.slice().sort((a,b)=>a.y-b.y||a.x-b.x);
+ for(var i=0;i<ordered.length;i++){
+  var a=ordered[i];
+  for(var j=i+1;j<ordered.length&&ordered[j].y<a.bottom-1.5;j++){
+   var b=ordered[j],overlapX=Math.min(a.right,b.right)-Math.max(a.x,b.x),overlapY=Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y);
+   if(overlapX>2&&overlapY>Math.min(a.bottom-a.y,b.bottom-b.y)*0.72)fail();
+  }
+ }
+ var artwork=Array.from(paper.querySelectorAll('.signline img,.seal-img')).map(x=>relative(x.getBoundingClientRect()));
+ for(var run of runs)for(var art of artwork){
+  if(Math.min(run.right,art.right)-Math.max(run.x,art.x)>2&&Math.min(run.bottom,art.bottom)-Math.max(run.y,art.y)>2)fail()
+ }
+ if(!runs.length)fail();
+ return {runs,width:origin.width,height:origin.height};
+}
+function paintPdfText(canvas,layout){
+ var ctx=canvas.getContext('2d');
+ if(!ctx||!layout?.runs?.length)throw Error('PDF 글자 생성에 실패했습니다.');
+ ctx.save();
+ // html2canvas leaves its own scale/translation on this context. Replace it,
+ // rather than multiplying it again, so text and table geometry share A4 coordinates.
+ ctx.setTransform(canvas.width/layout.width,0,0,canvas.height/layout.height,0,0);
+ ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.direction='ltr';
+ if('fontKerning' in ctx)ctx.fontKerning='normal';
+ if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+ if('wordSpacing' in ctx)ctx.wordSpacing='0px';
+ function paintBox(box,text){
+  var width=box.right-box.x,height=box.bottom-box.y;
+  if(!text.trim()||width<=0||height<=0)return;
+  var metric=ctx.measureText(text),ascent=metric.fontBoundingBoxAscent,descent=metric.fontBoundingBoxDescent;
+  if(!Number.isFinite(ascent)||!Number.isFinite(descent)){var size=Number.parseFloat(ctx.font.match(/(\d+(?:\.\d+)?)px/)?.[1]||'12');ascent=size*.82;descent=size*.22}
+  var leftInk=Math.max(0,metric.actualBoundingBoxLeft||0),rightInk=Math.max(metric.width,metric.actualBoundingBoxRight||0);
+  var scaleX=Math.min(1,width/Math.max(.01,leftInk+rightInk));
+  var baseline=box.y+(height-ascent-descent)/2+ascent;
+  var inkAscent=metric.actualBoundingBoxAscent,inkDescent=metric.actualBoundingBoxDescent;
+  var scaleY=1;
+  if(Number.isFinite(inkAscent)&&Number.isFinite(inkDescent)){
+   scaleY=Math.min(1,height/Math.max(.01,inkAscent+inkDescent));
+   var minBaseline=box.y+inkAscent*scaleY,maxBaseline=box.bottom-inkDescent*scaleY;
+   baseline=Math.max(minBaseline,Math.min(maxBaseline,baseline));
+  }
+  ctx.save();ctx.translate(box.x+leftInk*scaleX,baseline);ctx.scale(scaleX,scaleY);ctx.fillText(text,0,0);ctx.restore();
+ }
+ for(var run of layout.runs){
+  ctx.font=run.font;ctx.fillStyle=run.color;
+  var metric=ctx.measureText(run.text),measured=metric.width,width=run.right-run.x;
+  if(Math.abs(measured-width)>Math.max(1.1,width*.035)||Math.max(0,metric.actualBoundingBoxLeft||0)+Math.max(measured,metric.actualBoundingBoxRight||0)>width+1){
+   // Browser shaping/fallback metrics differ: use the actual grapheme boxes
+   // instead of compressing an entire line or guessing subsequent x positions.
+   for(var unit of run.units)paintBox(unit,unit.text);
+  }else paintBox(run,run.text);
+ }
+ ctx.restore();
+}
+
+// Never reuse html2canvas's transformed drawing context. Compose on a new,
+// pixel-sized canvas, then map the measured DOM coordinates exactly once.
+function composeContractPage(background,layout){
+ if(!layout||Math.abs(layout.width-794)>2||Math.abs(layout.height-1123)>2)throw Error('계약서 용지 크기가 올바르지 않습니다.');
+ if(!background.width||!background.height||Math.abs(background.width/background.height-layout.width/layout.height)>.003)throw Error('계약서 이미지 비율 오류');
+ var output=document.createElement('canvas');output.width=background.width;output.height=background.height;
+ var out=output.getContext('2d');out.setTransform(1,0,0,1,0,0);out.fillStyle='#fff';out.fillRect(0,0,output.width,output.height);out.drawImage(background,0,0);
+ paintPdfText(output,layout);
+ return output;
+}
+
+async function makePdf(consents,img){
+ if(!window.html2canvas||!window.jspdf?.jsPDF)throw Error('PDF 생성 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+ var pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+ var stage=$('renderZone');stage.innerHTML='';
+ // PDF must render at full A4 desktop dimensions, independent of phone viewport/CSS.
+ if(document.fonts?.ready)await document.fonts.ready;
+ for(var i=0;i<rawPages.length;i++){
+  var holder=document.createElement('div');holder.innerHTML=rawPages[i];ensureClean(holder);var paper=holder.querySelector('.paper');if(!paper)throw Error('계약서 페이지 오류');
+  setPdfInputs(paper,consents,img);stage.appendChild(paper);
+  paper.style.display='block';paper.style.width='794px';paper.style.height='1123px';paper.style.minHeight='1123px';paper.style.maxHeight='1123px';paper.style.setProperty('box-sizing','border-box','important');
+  paper.style.setProperty('transform','none','important');paper.style.setProperty('margin','0','important');
+  await Promise.all(Array.from(paper.querySelectorAll('img')).map(async image=>{if(!image.complete)await new Promise((resolve,reject)=>{image.addEventListener('load',resolve,{once:true});image.addEventListener('error',()=>reject(Error((i+1)+'쪽 직인 또는 서명 이미지를 불러오지 못했습니다.')),{once:true})});if(!image.naturalWidth)throw Error((i+1)+'쪽 직인 또는 서명 이미지를 불러오지 못했습니다.')}));
+  var c,layout;
+  try{c=await window.html2canvas(paper,{backgroundColor:'#fff',scale:1.8,logging:false,useCORS:true,width:794,height:1123,windowWidth:1280,windowHeight:1600,scrollX:0,scrollY:0,
+    onclone:async function(cloned){var exportPaper=cloned.querySelector('#renderZone .paper');if(!exportPaper)throw Error('PDF 페이지를 준비하지 못했습니다.');
+      exportPaper.style.setProperty('transform','none','important');exportPaper.style.setProperty('margin','0','important');
+      if(cloned.fonts?.ready)await cloned.fonts.ready;
+      var content=exportPaper.querySelector('.page-content'),footer=exportPaper.querySelector('.footer');
+      if(content&&content.scrollHeight>content.clientHeight+4)throw Error((i+1)+'쪽 계약 내용이 A4 영역을 넘었습니다. 베스트맘에 계약서 확인을 요청해 주세요.');
+      if(content&&footer&&content.lastElementChild&&content.lastElementChild.getBoundingClientRect().bottom>footer.getBoundingClientRect().top+2)throw Error((i+1)+'쪽 계약 내용과 하단이 겹칩니다. 베스트맘에 계약서 확인을 요청해 주세요.');
+      layout=pdfTextLayout(exportPaper,i+1);
+      // Prevent the image renderer from drawing text a second time.
+      for(var el of [exportPaper,...exportPaper.querySelectorAll('*')])el.style.setProperty('color','transparent','important');
+    }});
+  }finally{paper.remove()}
+  var finished=composeContractPage(c,layout);
+  c.width=0;c.height=0;
+  if(i)pdf.addPage('a4','portrait');
+  pdf.addImage(finished.toDataURL('image/jpeg',.91),'JPEG',0,0,210,297,undefined,'FAST');
+  finished.width=0;finished.height=0;
+ }
+ return pdf.output('datauristring').split(',')[1];
+}
+$('complete').onclick=async()=>{
+ try{
+ if(!marked)throw Error('서명을 입력해 주세요.');if(!$('agree').checked)throw Error('계약 내용 및 서명 적용에 동의해 주세요.');
+ var who=$('signerName').value.trim();if(!who)throw Error('서명자 성명을 입력해 주세요.');
+ if(who!==doc.motherName&&!confirm('계약서의 산모명과 입력한 이름이 다릅니다. 대리인 서명인지 확인해 주세요. 계속할까요?'))return;
+ var consents=doc.kind==='private'?{}:requireInlineConsents();
+ var sig=croppedSignature();
+ $('complete').disabled=true;mark('계약서를 저장하고 있습니다. 창을 닫지 말아 주세요.');
+ var pdf=await makePdf(consents,sig);
+ mark('계약서를 저장하고 있습니다.');
+ try{await api('sign',{token:token,signerName:who,signature:sig.url,consents:consents,accepted:true,applyAll:true,pdfBase64:pdf,clientTime:new Date().toISOString()});}catch(saveError){
+  // Verify authoritative status without automatically submitting twice.
+  var status=await fetch(endPoint+'?action=preview&token='+encodeURIComponent(token),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  if(status?.status!=='signed')throw saveError;
+ }
+ $('formArea').hidden=true;$('doneArea').hidden=false;$('signJumpBanner').hidden=true;$('sheetWrap').hidden=true;$('pageControls').hidden=true;$('topPageNav').hidden=true;document.body.classList.remove('has-sign-cta');$('pdfLink').href=signedDocLink();$('status').textContent='서명 완료';document.body.classList.add('contract-signed');$('doneArea').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){mark('오류: '+(e.message||'서명 제출 실패')+' · 입력한 서명은 유지됩니다. 다시 제출하거나 베스트맘에 문의해 주세요.')}finally{$('complete').disabled=false}
+};
+init();
+})();
+</script></body></html>
